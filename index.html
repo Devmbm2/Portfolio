@@ -1,1096 +1,589 @@
 <!DOCTYPE html>
 <html lang="en">
-   <head>
-      <!-- basic -->
-      <meta charset="utf-8">
-      <meta http-equiv="X-UA-Compatible" content="IE=edge">
-      <meta name="viewport" content="width=device-width, initial-scale=1">
-      <!-- mobile metas -->
-      <meta name="viewport" content="width=device-width, initial-scale=1">
-      <meta name="viewport" content="initial-scale=1, maximum-scale=1">
-      <!-- site metas -->
-      <title>Muhammad Bilal Manzoor</title>
-      <meta name="keywords" content="">
-      <meta name="description" content="">
-      <meta name="author" content="">
-      <!-- bootstrap css -->
-      <link rel="stylesheet" type="text/css" href="css/bootstrap.min.css">
-      <!-- style css -->
-      <link rel="stylesheet" type="text/css" href="css/style.css">
-      <!-- Responsive-->
-      <link rel="stylesheet" href="css/responsive.css">
-      <!-- fevicon -->
-      <link rel="icon" href="images/fevicon.png" type="image/gif" />
-      <!-- Scrollbar Custom CSS -->
-      <link rel="stylesheet" href="css/jquery.mCustomScrollbar.min.css">
-      <!-- Tweaks for older IEs-->
-      <link rel="stylesheet" href="https://netdna.bootstrapcdn.com/font-awesome/4.0.3/css/font-awesome.css">
-      <!-- fonts -->
-      <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@400;500;700&display=swap" rel="stylesheet">
-      <!-- font awesome css -->
-      <!-- <link rel="stylesheet" href="path/to/font-awesome/css/font-awesome.min.css">
-      <link rel="stylesheet" href="path/to/font-awesome.min.css"> -->
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>M. Bilal Manzoor — Portfolio</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Archivo:wdth,wght@62..125,300..900&display=swap" rel="stylesheet">
+<style>
+/* VOICE: confident, precise, an engineer's portfolio at night — few words, real facts.
+   IDEA: a live automation graph; every node is a trigger, every line a running workflow.
+   PICTURE: a 3D sphere of connected nodes with signals travelling the edges; scroll flies you into it.
+   COLOUR and TYPE: Swiss timetable at night — #0e0e0e ground, white ink, signal red #e4002b, one grey; Archivo wide 800 + Archivo.
+   LAYOUT: pinned 3D chapters (hero, experience tunnel, skills ring), then a strict-left-edge work index and footer. */
+:root{color-scheme:dark;--bg:#0e0e0e;--ink:#f4f4f2;--mute:#9a9a96;--line:#2a2a28;--card:#161615;--red:#e4002b;--red2:#ff3355}
+*{box-sizing:border-box;min-width:0}
+html{scroll-padding-top:72px}
+body{margin:0;background:var(--bg);color:var(--ink);font:16px/1.55 Archivo,system-ui,sans-serif;overflow-x:clip;-webkit-font-smoothing:antialiased}
+a{color:inherit}
+.wide{font-stretch:112%;font-weight:800;letter-spacing:-.02em}
+.band{padding:clamp(56px,8vw,120px) max(5vw,16px)}
+.in-w{max-width:1240px;margin:0 auto}
+h2{font-size:clamp(32px,5vw,52px);line-height:1.05;margin:0 0 14px;text-wrap:balance}
+.lede{color:var(--mute);max-width:62ch;margin:0;font-size:17px}
 
-      <style>
-         .app_icon{
-            height: 60px;
-            width: 60px;
-         }
-      </style>
-   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.1/gsap.min.js"></script>
-   <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.11.1/ScrollTrigger.min.js"></script>
-      
+/* nav */
+nav{position:fixed;inset:0 0 auto;z-index:50;display:flex;align-items:center;gap:20px;padding:14px max(5vw,16px);background:linear-gradient(#0e0e0ee6,#0e0e0e00)}
+nav .me{font-stretch:112%;font-weight:800;text-decoration:none;font-size:17px;margin-right:auto;white-space:nowrap}
+nav .me b{color:var(--red)}
+nav .links{display:flex;gap:18px;flex-wrap:wrap}
+nav .links a{text-decoration:none;color:var(--mute);font-size:15px;padding:10px 0}
+nav .links a:hover,nav .links a:focus-visible{color:var(--ink)}
+.btn{display:inline-flex;align-items:center;gap:8px;min-height:44px;padding:0 18px;border-radius:999px;background:var(--red);color:#fff;text-decoration:none;font-weight:700;white-space:nowrap}
+.btn.ghost{background:transparent;border:1px solid var(--line);color:var(--ink)}
+.btn:focus-visible,a:focus-visible,button:focus-visible{outline:2px solid var(--red2);outline-offset:3px}
+@media(max-width:720px){nav .links{display:none}}
+
+/* hero */
+#hero{height:320vh;position:relative}
+.stick{position:sticky;top:0;height:100vh;height:100svh;overflow:hidden}
+#net{position:absolute;inset:0;width:100%;height:100%}
+.hero-copy{position:absolute;left:max(5vw,16px);bottom:clamp(40px,10vh,110px);max-width:min(760px,90vw);will-change:opacity,transform}
+.hero-copy .where{color:var(--mute);margin:0 0 12px}
+.hero-copy h1{font-size:clamp(46px,9vw,124px);line-height:.92;margin:0}
+.hero-copy h1 span{color:var(--red)}
+.hero-copy .role{font-size:clamp(18px,2.2vw,24px);margin:18px 0 26px;max-width:30ch}
+.hero-copy .cta{display:flex;gap:12px;flex-wrap:wrap}
+.cap{position:absolute;right:max(5vw,16px);top:50%;width:min(440px,86vw);transform:translateY(-50%);opacity:0;transition:none;pointer-events:none}
+.cap h3{font-size:clamp(44px,7vw,88px);line-height:1;margin:0 0 12px}
+.cap h3 i{font-style:normal;color:var(--red)}
+.cap p{margin:0;font-size:18px;color:#d6d6d2}
+@media(max-width:720px){.cap{right:auto;left:max(5vw,16px);top:auto;bottom:12vh;transform:none}}
+.hint{position:absolute;left:50%;bottom:18px;transform:translateX(-50%);color:var(--mute);font-size:13px}
+
+/* stats */
+.stats{display:grid;grid-template-columns:repeat(4,minmax(0,1fr));border-top:4px solid var(--ink)}
+.stats div{padding:22px 18px 0 0}
+.stats b{display:block;font-size:clamp(44px,6vw,80px);line-height:1;font-stretch:112%;font-weight:800}
+.stats b em{font-style:normal;color:var(--red)}
+.stats span{color:var(--mute)}
+@media(max-width:700px){.stats{grid-template-columns:repeat(2,minmax(0,1fr));row-gap:22px}}
+
+/* experience tunnel */
+#experience{position:relative}
+#tunnel{height:520vh;position:relative}
+#tunnel .stick{perspective:1100px;perspective-origin:50% 45%}
+.t-head{position:absolute;left:max(5vw,16px);top:clamp(80px,12vh,120px);z-index:3}
+.t-head h2{margin:0}
+.rail{position:absolute;left:max(5vw,16px);bottom:clamp(28px,6vh,60px);right:max(5vw,16px);display:flex;gap:6px;z-index:3}
+.rail i{flex:1;height:3px;background:var(--line);position:relative;overflow:hidden}
+.rail i::after{content:"";position:absolute;inset:0;background:var(--red);transform:scaleX(var(--f,0));transform-origin:left}
+.stage{position:absolute;inset:0;transform-style:preserve-3d}
+.job{position:absolute;left:50%;top:54%;width:min(620px,88vw);margin-left:calc(min(620px,88vw)/-2);transform-origin:50% 50%;
+  background:linear-gradient(160deg,#1b1b1a,#121211);border:1px solid var(--line);border-top:4px solid var(--red);padding:clamp(20px,3vw,34px);
+  box-shadow:0 40px 80px -30px #000;will-change:transform,opacity;translate:0 -50%}
+.job .when{color:var(--red2);font-weight:700;white-space:nowrap}
+.job h3{font-size:clamp(24px,3.2vw,36px);line-height:1.05;margin:8px 0 2px}
+.job .co{color:var(--mute);margin:0 0 14px;font-size:17px}
+.job ul{margin:0;padding-left:18px;color:#dcdcd8}
+.job li{margin:4px 0}
+
+/* skills ring */
+#skills{position:relative}
+#ring{height:300vh;position:relative}
+#ring .stick{perspective:1500px}
+.r-head{position:absolute;left:max(5vw,16px);top:clamp(80px,12vh,120px);right:max(5vw,16px);z-index:3}
+.carousel{position:absolute;left:50%;top:58%;width:0;height:0;transform-style:preserve-3d}
+.sk{position:absolute;width:var(--cw,280px);left:calc(var(--cw,280px)/-2);top:-130px;min-height:240px;padding:24px;background:#151514;border:1px solid var(--line);
+  backface-visibility:visible;will-change:transform,opacity}
+.sk h3{margin:0 0 12px;font-size:22px;line-height:1.1;font-stretch:112%}
+.sk h3::before{content:"";display:block;width:14px;height:14px;border-radius:50%;background:var(--red);margin-bottom:14px;box-shadow:0 0 0 6px #e4002b33}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{font-size:13px;padding:4px 10px;border:1px solid #3a3a37;border-radius:999px;color:#d8d8d4;white-space:nowrap}
+
+/* work */
+.tabs{display:flex;gap:8px;overflow-x:auto;padding:22px 0 26px;scrollbar-width:none}
+.tabs button{flex:none;min-height:44px;padding:0 16px;border-radius:999px;border:1px solid var(--line);background:transparent;color:var(--mute);font:600 15px Archivo,sans-serif;cursor:pointer}
+.tabs button[aria-pressed=true]{background:var(--ink);color:#0e0e0e;border-color:var(--ink)}
+.tabs button sup{font-size:11px;margin-left:4px;opacity:.7}
+.grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(min(290px,100%),1fr));gap:16px;perspective:1200px}
+.card{position:relative;display:flex;flex-direction:column;gap:10px;padding:22px;background:var(--card);border:1px solid var(--line);text-decoration:none;color:inherit;cursor:pointer;
+  transform:rotateX(10deg) translateY(30px);opacity:0;transition:transform .8s cubic-bezier(.2,.8,.2,1),opacity .8s,border-color .2s;transform-style:preserve-3d}
+.card.in{transform:rotateX(0) translateY(0);opacity:1}
+.card.in:hover,.card.in:focus-visible{border-color:#55554f;transform:translateY(-3px);transition:transform .25s,border-color .2s}
+.pv{position:relative;aspect-ratio:16/10;margin:-22px -22px 4px;overflow:hidden;background:#0a0a0a;border-bottom:1px solid var(--line)}
+.pv video,.pv img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
+.pv img{animation:kb 14s ease-in-out infinite alternate}
+@keyframes kb{to{transform:scale(1.04) translate(-1%,-1%)}}
+.pv iframe{border:0;pointer-events:none;background:#fff}
+.pv .vid{position:absolute;inset:0;width:100%;height:100%}
+.pv .sheet{position:absolute;left:0;top:0;width:100%;height:calc(var(--s,.4)*2400px);animation:scrolldoc 40s ease-in-out infinite alternate;background:#fff}
+.pv .sheet iframe{width:820px;height:2400px;transform:scale(var(--s,.4));transform-origin:0 0}
+@keyframes scrolldoc{0%,8%{transform:translateY(0)}92%,100%{transform:translateY(calc(-100% + 100cqh))}}
+.pv{container-type:size}
+.paper{padding:9% 10%;color:#1a1a1a;font-size:12px;line-height:1.3}
+.paper b{display:block;font-size:17px;line-height:1.15;margin-bottom:6px}
+.paper .tl{color:#e4002b;font-weight:700;font-size:11px;margin-bottom:12px}
+.paper i{display:block;height:7px;background:#e3e3e0;border-radius:4px;margin:7px 0}
+.paper i.h{height:10px;width:45%!important;background:#bdbdb8;margin-top:16px}
+.poster{position:absolute;inset:0;display:grid;place-items:center;background:radial-gradient(circle at 30% 20%,#2a0a10,#0a0a0a 70%)}
+.poster::before{content:"";width:58px;height:58px;border-radius:50%;background:var(--red);box-shadow:0 0 0 10px #e4002b33;animation:pulse 2s ease-in-out infinite}
+.poster::after{content:"";position:absolute;border-left:16px solid #fff;border-top:10px solid transparent;border-bottom:10px solid transparent;margin-left:5px}
+.poster span{position:absolute;bottom:10px;left:12px;right:12px;font-size:12px;color:#bdbdb8}
+@keyframes pulse{50%{box-shadow:0 0 0 18px #e4002b11}}
+.pv .live{position:absolute;top:10px;left:10px;font-size:11px;font-weight:700;background:#0e0e0ecc;padding:3px 8px;border-radius:999px;color:#fff}
+.pv .live::before{content:"";display:inline-block;width:6px;height:6px;border-radius:50%;background:var(--red2);margin-right:6px;vertical-align:1px}
+#me{position:absolute;left:0;top:0;border-radius:50%;object-fit:cover;object-position:50% 18%;border:3px solid var(--red);box-shadow:0 0 0 10px #e4002b22,0 30px 60px -20px #000;will-change:transform,opacity;pointer-events:none}
+.close .in-w{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:32px;align-items:center}
+.close .face{width:clamp(120px,16vw,200px);aspect-ratio:1;border-radius:50%;object-fit:cover;object-position:50% 18%;border:4px solid #fff}
+@media(max-width:600px){.close .in-w{grid-template-columns:minmax(0,1fr)}.close .face{grid-row:1}}
+.hov .pv .sheet,.hov .pv img{animation-play-state:paused}
+.hov .card:hover .pv .sheet,.hov .card:hover .pv img,.hov .card:focus-visible .pv .sheet{animation-play-state:running}
+.pv .play{position:absolute;right:10px;bottom:10px;font-size:11px;font-weight:700;background:#0e0e0ecc;color:#fff;padding:3px 9px;border-radius:999px;transition:opacity .2s}
+.hov .card:hover .pv .play{opacity:0}
+.pv .poster+iframe{position:absolute;inset:0;width:100%;height:100%}
+.fab{position:fixed;right:max(2vw,14px);bottom:max(2vw,14px);z-index:60;display:flex;gap:10px;align-items:center}
+.fab .btn{box-shadow:0 14px 30px -10px #000}
+.up{width:48px;height:48px;border-radius:50%;border:1px solid #3a3a37;background:#161615;color:var(--ink);font-size:20px;cursor:pointer;display:grid;place-items:center;opacity:0;transform:translateY(10px);pointer-events:none;transition:opacity .25s,transform .25s;box-shadow:0 14px 30px -10px #000}
+.up.on{opacity:1;transform:none;pointer-events:auto}
+.up:hover{border-color:var(--red)}
+.card.feat{border-color:#5a1a26;background:linear-gradient(180deg,#1d1214,var(--card) 40%)}
+dialog#pop{width:min(1100px,94vw);max-height:92vh;padding:0;border:1px solid var(--line);background:#121211;color:var(--ink);overflow:auto}
+dialog#pop::backdrop{background:#000c;backdrop-filter:blur(4px)}
+.pop-h{position:sticky;top:0;z-index:2;display:flex;gap:16px;align-items:flex-start;padding:18px 20px;background:#121211;border-bottom:1px solid var(--line)}
+.pop-h div{flex:1}
+.pop-h small{color:var(--red2);font-weight:600;font-size:13px}
+.pop-h h3{margin:2px 0 0;font-size:clamp(20px,2.4vw,28px);line-height:1.15}
+.x{flex:none;width:44px;height:44px;border-radius:50%;border:1px solid var(--line);background:transparent;color:var(--ink);font-size:22px;cursor:pointer}
+.x:hover{border-color:var(--red)}
+.pop-m{position:relative;background:#0a0a0a}
+.pop-m.r16{aspect-ratio:16/9}
+.pop-m.doc{height:min(72vh,900px)}
+.pop-m iframe,.pop-m video,.pop-m img{position:absolute;inset:0;width:100%;height:100%;border:0;object-fit:contain;background:#000}
+.pop-m.doc iframe{background:#fff}
+.pop-m .paper{position:absolute;inset:0;background:#fff;overflow:auto;font-size:14px}
+.pop-m .poster{position:absolute}
+.pop-b{padding:18px 20px 22px;display:grid;gap:12px}
+.pop-b p{margin:0;color:#cfcfca;max-width:70ch}
+.pop-b .note{margin:0;font-size:14px}
+.card .type{display:flex;justify-content:space-between;gap:8px;font-size:13px;color:var(--mute)}
+.card .type b{color:var(--red2);font-weight:600}
+.card h3{margin:0;font-size:19px;line-height:1.2}
+.card p{margin:0;color:#bdbdb8;font-size:15px;flex:1}
+.card .go{font-weight:700;font-size:15px}
+.card .go::after{content:" →";color:var(--red)}
+.note{color:var(--mute);font-size:14px;margin-top:18px}
+
+/* edu + contact */
+.two{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1fr);gap:clamp(24px,4vw,64px);border-top:4px solid var(--ink);padding-top:28px}
+@media(max-width:760px){.two{grid-template-columns:minmax(0,1fr)}}
+.edu b{font-size:clamp(26px,3vw,34px);display:block;line-height:1.1;font-stretch:112%}
+.edu .grade{display:inline-block;margin-top:14px;background:var(--red);color:#fff;font-weight:800;padding:4px 12px}
+.close{background:var(--red);color:#fff}
+.close h2{font-size:clamp(40px,7vw,96px);max-width:14ch}
+.close .btn{background:#0e0e0e}
+.close .btn.ghost{background:transparent;border-color:#ffffff88;color:#fff}
+.close .row{display:flex;gap:12px;flex-wrap:wrap;margin-top:28px}
+.close .lede{color:#ffe1e6}
+footer{padding:28px max(5vw,16px);color:var(--mute);font-size:14px;display:flex;gap:16px;flex-wrap:wrap;justify-content:space-between}
+
+/* reduced motion: chapters become plain sections */
+.rm #hero,.rm #tunnel,.rm #ring{height:auto}
+.rm .stick{position:relative;height:auto;overflow:visible}
+.rm #hero .stick{height:100svh}
+.rm .cap,.rm .hint{display:none}
+.rm .stage,.rm .carousel{position:relative;inset:auto;left:auto;top:auto;width:auto;height:auto;display:grid;gap:16px;padding:170px max(5vw,16px) 40px}
+.rm .job,.rm .sk{position:relative;left:auto;top:auto;margin:0;width:auto;translate:none;transform:none!important;opacity:1!important}
+.rm .rail{display:none}
+.rm .card{transform:none;opacity:1;transition:none}
+.rm #me{left:50%;top:32%;width:180px;height:180px;transform:translate(-50%,-50%)}
+.rm .pv .sheet,.rm .pv img{animation:none}
+</style>
 </head>
-   <body>
-     
+<body>
+<nav>
+  <a class="me" href="#hero">M. Bilal Manzoor<b>.</b></a>
+  <div class="links"><a href="#experience">Experience</a><a href="#skills">Skills</a><a href="#work">Work</a><a href="#contact">Contact</a></div>
+  <a class="btn" href="https://www.linkedin.com/in/m-bilal-manzoor-8506b8286" target="_blank" rel="noopener">LinkedIn</a>
+</nav>
 
-      <!-- header section start -->
-      <div class="header_section">
-         <div class="container">
-            <div id="neural-network" ></div>
-             <nav class="navbar navbar-expand-lg navbar-light bg-light">
-                 <div class="logo">
-                     <a href="index.html">
-                         <h1 style="color: white; font-size: 35px;">M Bilal Manzoor</h1>
-                     </a>
-                 </div>
-                 <button class="navbar-toggler" type="button" data-toggle="collapse" data-target="#navbarSupportedContent" aria-controls="navbarSupportedContent" aria-expanded="false" aria-label="Toggle navigation">
-                     <span class="navbar-toggler-icon"></span>
-                 </button>
-                 <div class="collapse navbar-collapse" id="navbarSupportedContent">
-                     <ul class="navbar-nav ml-auto">
-                         <li class="nav-item"><a class="nav-link" href="index.html">Home</a></li>
-                         <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
-                         <li class="nav-item"><a class="nav-link" href="#portfolio">Portfolio</a></li>
-                         <li class="nav-item"><a class="nav-link" href="#skills">Skills</a></li>
-                         <li class="nav-item"><a class="nav-link" href="#contact">Contact Me</a></li>
-                     </ul>
-                 </div>
-             </nav>
-         </div>
-         <!-- banner section start -->
-         <div class="banner_section layout_padding">
-             
-             <div class="container-fluid">
-                <div class="row">
-                   <div class="col-md-10">
-                      <div class="banner_taital_main">
-                         <h2 class="banner_taital" style="font-size: 23px;">Agentic AI LLMs | N8N | Make | Zapier | Automation & Integrations</h2>
-                      </div>
-                   </div>
-                   <div class="col-md-2">
-                      <div class="social_icon"">
-                         <ul>
-                            <li><a  href="https://www.linkedin.com/in/m-bilal-manzoor-8506b8286/"><i class="fa fa-linkedin" aria-hidden="true"></i></a></li>
-                            <li><a  href="https://github.com/Devmbm2"><i class="fa fa-github" aria-hidden="true"></i></a></li>
-                         </ul>
-                      </div>
-                   </div>
-                </div>
-             </div>
-             </div>
-         </div>
-         <!-- banner section end -->
-        
-     </div>
+<section id="hero">
+  <div class="stick">
+    <canvas id="net" aria-hidden="true"></canvas>
+    <img id="me" src="media/me.jpg" alt="Portrait of M. Bilal Manzoor" width="280" height="280">
+    <div class="hero-copy" id="heroCopy">
+      <p class="where">Sheikhupura, Punjab, Pakistan · CTO at JayTech AI</p>
+      <h1 class="wide">M. Bilal<br>Manzoor<span>.</span></h1>
+      <p class="role">Lead CRM Specialist and AI &amp; Business Automation Expert</p>
+      <div class="cta"><a class="btn" href="#work">See the work</a><a class="btn ghost" href="#experience">Experience</a><a class="btn ghost cvlink" href="cv.pdf" download="M-Bilal-Manzoor-CV.pdf">Download CV</a></div>
+    </div>
+    <div class="cap" data-a=".12" data-b=".38"><h3 class="wide">Connect<i>.</i></h3><p>Attio, HubSpot, GoHighLevel, Salesforce, Zoho and more, wired into the tools a team already uses.</p></div>
+    <div class="cap" data-a=".40" data-b=".64"><h3 class="wide">Automate<i>.</i></h3><p>n8n, Make and Zapier workflows with AI agents, voice agents and RAG doing the repetitive work.</p></div>
+    <div class="cap" data-a=".66" data-b=".96"><h3 class="wide">Scale<i>.</i></h3><p>7+ years of systems for clinics, agencies, real-estate funds and e-commerce brands.</p></div>
+    <div class="hint" id="hint">Scroll</div>
+  </div>
+</section>
 
-    
-      <!-- header section end -->
-          <!-- about section start -->
-      <div class="services_section layout_padding" id="about">
-         <br><br><br> 
-         <div class="container">
-            <div class="row">
-               <div class="col-sm-12">
-                  <h1 class="services_taital">About <span class="portfolio_taital_1">Me</span></h1>
-               </div>
-            </div>
-         </div>
-         <div class="container">
-        
-                
-                    
-                    <p class="about_text">
-                              Hi, I’m M Bilal Manzoor, an AI Automation Engineer specializing in building AI agents, workflow automation, and intelligent systems using tools like n8n, Make, Zapier, and custom-coded solutions. I combine machine learning expertise with automation to streamline operations and create smart business systems.
-                              </p>
-
-                              <div class="row">
-                                 <div class="col-md-10">
-                                    <div class="about_box">
-                                       <h2 style="font-style:italic;"><u>Experience</u></h2>
-                                       <h4>Helfertech</h4>
-                                       <p>
-                                          <strong>AI Automation Engineer | Workflow Specialist</strong><br>
-                                          June 2022 - Present<br>
-                                          Lahore, Punjab, Pakistan
-                                       </p>
-                                       <p>
-                                          At Helfertech, I build and deploy AI agents and automation workflows to optimize business processes. I specialize in integrating tools like n8n, Make, and Zapier with machine learning APIs and backend logic. My work includes automating repetitive tasks, connecting systems, building smart bots, and writing custom code to deliver scalable and efficient AI-driven solutions across departments.
-                                       </p>
-                                    </div>
-                                 </div>
-                              </div>
-
-                        
-                        <div class="col-md-10">
-                           <div class="about_box">
-                              <h2 style="font-style:italic;"><u>Education</u></h2>
-                              <h4>University of Education, Lahore</h4>
-                              <p><strong>Bachelor's degree, Computer Science</strong><br>October 2015 - June 2019</p>
-                           </div>
-                        </div>
-                        
-                  
-                     </div>
-                     
-                  
-               <div class="readmore_bt"><a href="about.html">Read More</a></div>
-            
-         </div>
-      </div>
-      <!-- about section end -->
-      <!-- services section start -->
-      <div class="services_section layout_padding" id="skills">
-         <div class="container">
-            <div class="row">
-               <div class="col-sm-12">
-                  <h1 class="services_taital">My <span class="portfolio_taital_1">Skills</span></h1>
-               </div>
-            </div>
-         </div>
-         <div class="container">
-            <div class="services_section_2">
-               <div class="row">
-                  <div class="col-lg-3 col-sm-6">
-                     <div class="box_main ">
-                        <div class="app_icon"><img src="images/icon-1.png"></div>
-                        <div class="app_icon_1" style="display:none;">
-                           <ul>
-                              <li>Linear Algebra</li>
-                              <li>Calculus</li>
-                              <li>Probability and Statistics</li>
-                              <li>Optimization Techniques</li>
-                            </ul>
-                        </div>
-                        <h4 class="services_text">Math & Statistics</h4>
-                     </div>
-                  </div>
-                  <div class="col-lg-3 col-sm-6">
-                     <div class="box_main ">
-                        <div class="app_icon"><img src="images/icon-2.png"></div>
-                        <div class="app_icon_1" style="display:none;">
-                           <ul>
-                              <li>Data Structures</li>
-                              <li>Control Flow</li>
-                              <li>Functions</li>
-                              <li>File Handling</li>
-                              <li>OOP</li>
-                              <li>Libraries (NumPy, Pandas)</li>
-                              <li>Web Development</li>
-                              <li>APIs & Web Scraping</li>
-                           </ul>
-                        </div>
-                        <h4 class="services_text">Python</h4>
-                     </div>
-                  </div>
-                  <div class="col-lg-3 col-sm-6">
-                     <div class="box_main ">
-                        <div class="app_icon"><img src="images/icon-3.png"></div>
-                        <div class="app_icon_1" style="display:none;">
-                           <ul>
-                              <li>Basic Queries</li>
-                              <li>Joins</li>
-                              <li>Aggregate Functions</li>
-                              <li>Subqueries</li>
-                              <li>Indexes</li>
-                              <li>Views</li>
-                              <li>Stored Procedures</li>
-                              <li>Database Design</li>
-                            </ul>
-                        </div>
-                        <h4 class="services_text">Sql</h4>
-                     </div>
-                  </div>
-                  <div class="col-lg-3 col-sm-6">
-                     <div class="box_main ">
-                        <div class="app_icon"><img src="images/icon-4.png"></div>
-                        <div class="app_icon_1" style="display:none;">
-                           <ul>
-                              <li>Handling Missing Data</li>
-                              <li>Removing Duplicates</li>
-                              <li>Outlier Detection</li>
-                              <li>Data Type Correction</li>
-                              <li>Text Cleaning</li>
-                              <li>Standard Scaling</li>
-                              <i>Normalizing Data</i>
-                            </ul>
-                        </div>
-                        <h4 class="services_text">Data Cleaning</h4>
-                     </div>
-                  </div>
-               </div>
-             
-            </div>
-         </div>
-         <div class="container">
-  <div class="services_section_2">
-    <div class="row">
-      <div class="col-lg-3 col-sm-6">
-        <div class="box_main">
-          <div class="app_icon"><img src="images/skill4.png"></div>
-          <div class="app_icon_1" style="display:none;">
-            <ul>
-              <li>CRM Syncing with Zapier</li>
-              <li>Email Parser Automation (n8n)</li>
-              <li>Form to Google Sheets Flow (Make)</li>
-              <li>Auto-Report Generation</li>
-              <li>AI Response Trigger via Webhook</li>
-            </ul>
-          </div>
-          <h4 class="services_text">Zapier Workflows</h4>
-        </div>
-      </div>
-      <div class="col-lg-3 col-sm-6">
-        <div class="box_main">
-          <div class="app_icon"><img src="images/skill3.png"></div>
-          <div class="app_icon_1" style="display:none;">
-            <ul>
-              <li>Custom Workflows via n8n</li>
-              <li>Webhook to AI API Trigger</li>
-              <li>Image Processing with Python</li>
-              <li>Telegram Bot Integration</li>
-              <li>Auto File Conversion & Email</li>
-            </ul>
-          </div>
-          <h4 class="services_text">n8n Automation</h4>
-        </div>
-      </div>
-      <div class="col-lg-3 col-sm-6">
-        <div class="box_main">
-          <div class="app_icon"><img src="images/skill2.png"></div>
-          <div class="app_icon_1" style="display:none;">
-            <ul>
-              <li>Document Parsing to Sheets</li>
-              <li>Multi-step Flows with AI</li>
-              <li>Chatbot Integration (Dialogflow)</li>
-              <li>Auto Notion Content Creation</li>
-              <li>OpenAI Summarizer Flows</li>
-            </ul>
-          </div>
-          <h4 class="services_text">Make.com Flows</h4>
-        </div>
-      </div>
-      <div class="col-lg-3 col-sm-6">
-        <div class="box_main">
-          <div class="app_icon"><img src="images/skill1.png"></div>
-          <div class="app_icon_1" style="display:none;">
-            <ul>
-              <li>AI Email Reply Bot</li>
-              <li>Auto Tagging Using GPT</li>
-              <li>Text Classification Pipeline</li>
-              <li>Auto Content Generator</li>
-              <li>Auto Meeting Notes Summarizer</li>
-            </ul>
-          </div>
-          <h4 class="services_text">AI Automation</h4>
-        </div>
-      </div>
+<section class="band">
+  <div class="in-w">
+    <p class="lede" style="color:var(--ink);font-size:clamp(19px,2vw,24px);max-width:58ch;margin-bottom:40px">CRM &amp; AI automation specialist with 7+ years in CRM implementation, business process automation, AI solutions and software integrations — designing scalable workflows, customising CRM platforms and building AI agents with n8n, Make, Zapier, Python and APIs.</p>
+    <div class="stats">
+      <div><b>7<em>+</em></b><span>years in AI &amp; automation</span></div>
+      <div><b>8</b><span>CRM platforms</span></div>
+      <div><b>3</b><span>automation engines</span></div>
+      <div><b id="nProj">55</b><span>projects on this page</span></div>
     </div>
   </div>
-</div>
-
-         <div class="container">
-            <div class="services_section_2">
-               <div class="row">
-                  <div class="col-lg-3 col-sm-6">
-                     <div class="box_main ">
-                        <div class="app_icon"><img src="images/icon-5.png"></div>
-                        <div class="app_icon_1" style="display:none;">
-                           <ul>
-                              <li>Performance Visualizations</li>
-                              <li>Loss & Accuracy Curves</li>
-                              <li>Heatmaps, Activation Maps</li>
-                              <li>Decision Boundaries </li>
-                              <li>Libraries: Matplotlib, Seaborn</li>
-                            </ul>
-                        </div>
-                        <h4 class="services_text">Data Visualization</h4>
-                     </div>
-                  </div>
-                  <div class="col-lg-3 col-sm-6">
-                     <div class="box_main ">
-                        <div class="app_icon"><img src="images/icon-6.png"></div>
-                        <div class="app_icon_1" style="display:none;">
-                           <ul>
-                              <li>Supervised  Learning</li>
-                              <li>Unsupervised Learning</li>
-                              <li>Reinforcement Learning</li>
-                              <li>Ensemble Methods</li>
-                              <li>Model Evaluation</li>
-                              <li>Feature Engineering</li>
-                            </ul>
-                        </div>
-                        <h4 class="services_text">Machine Learning</h4>
-                     </div>
-                  </div>
-                  <div class="col-lg-3 col-sm-6">
-                     <div class="box_main ">
-                        <div class="app_icon"><img src="images/icon-7.png"></div>
-                        <div class="app_icon_1" style="display:none;">
-                           <ul>
-                              <li>Neural Networks <br>
-                                 (ANN, CNN, RNN, LSTM)</li>
-                              <li> GANs</li>
-                              <li>Transfer Learning</li>
-                              <li>Model Optimization</li>
-                            </ul>
-                        </div>
-                        <h4 class="services_text">Deep Learning</h4>
-                     </div>
-                  </div>
-                  <div class="col-lg-3 col-sm-6">
-                     <div class="box_main ">
-                        <div class="app_icon"><img src="images/icon-8.png"></div>
-                        <div class="app_icon_1" style="display:none;" >
-                           <ul>
-                              <li>Text Preprocessing </li>
-                              <li>Text Classification</li>
-                              <li>Named Entity Recognition (NER)</li>
-                              <li>Sentiment Analysis</li>
-                              <li>Word Embeddings (Word2Vec, GloVe)</li>
-                              <li>Transformers (BERT, GPT)</li>
-                            </ul>
-                        </div>
-                        <h4 class="services_text">NLP</h4>
-                     </div>
-                  </div>
-               </div>
-               <div class="readmore_bt"><a  id="expandSkillsBtn"  href="ss">Expand Skills</a></div>
-            </div>
-         </div>
-      </div>
-
-      <!-- services section end -->
-      <!-- portfolio section start -->
-      <!-- <div class="portfolio_section layout_padding" id="portfolio">
-         <div class="container">
-            <div class="row">
-               <div class="col-sm-12">
-                  <h1 class="portfolio_taital">My <span class="portfolio_taital_1">Portfolio</span></h1>
-               </div>
-            </div>
-        
-            <div class="row">
-               <div class="col-md-4">
-               <div class="card mb-4" style="height: 100%;">
-                    <video class="card-img-top" autoplay muted loop>
-                      <source src="images/cvp1.mp4" type="video/mp4">
-                      Your browser does not support the video tag.
-                    </video>
-                    <div class="card-body">
-                    <h5 class="card-title">Filled Ready Bottles Counter</h5>
-                    <p class="card-text">Counts filled bottles on a production line using a YOLO model for real-time object detection.</p>
-                    <a href="bottle_counter.html"  class="btn btn-primary">Read More</a>
-                    </div>
-               </div>
-               </div>
-               <div class="col-md-4">
-               <div class="card mb-4" style="height: 100%;">
-                  <video class="card-img-top" autoplay muted loop>
-                     <source src="images/tranner.mp4" type="video/mp4">
-                     Your browser does not support the video tag.
-                   </video>
-                    <div class="card-body">
-                    <h5 class="card-title">Human Exercise and Training Posture Finder</h5>
-                    <p class="card-text">Finds and checks human exercise and training postures using a YOLO model.</p>
-                    <a href="exercise_posture.html"  class="btn btn-primary">Read More</a>
-                    </div>
-               </div>
-               </div>
-               <div class="col-md-4">
-               <div class="card mb-4" style="height: 100%;">
-                  <video class="card-img-top" autoplay muted loop>
-                     <source src="images/traffic.mp4" type="video/mp4">
-                     Your browser does not support the video tag.
-                   </video>
-                  <div class="card-body">
-                     <h5 class="card-title">Traffic Detail Analysis</h5>
-                     <p class="card-text">Traffic Detail Analysis Computer vision project.</p>
-                  <a href="traffic_a.html"  class="btn btn-primary">Read More</a>
-                  </div>
-               </div>
-               </div>
-            </div>      
-
-
-
-
-      <div class="row">
-         <div class="col-md-4">
-         <div class="card mb-4" style="height: 100%;">
-            <img src="images/5p1.png" class="card-img-top" alt="Email Generator using LLM">
-            <div class="card-body">
-            <h5 class="card-title">Cold Email Generator with LLM</h5>
-            <p class="card-text">Streamlines job-based outreach by generating personalized cold emails.</p>
-            <a href="col_email.html"  class="btn btn-primary">Read More</a>
-            </div>
-         </div>
-         </div>
-         <div class="col-md-4">
-         <div class="card mb-4" style="height: 100%;">
-            <img src="images/3p1.png" class="card-img-top" alt="Customer Segmentation & Analysis">
-            <div class="card-body">
-            <h5 class="card-title">Customer Segmentation & Analysis</h5>
-            <p class="card-text">Segments customers based on their transaction behavior.</p>
-            <a href="cus_seg.html"  class="btn btn-primary">Read More</a>
-            </div>
-         </div>
-         </div>
-         <div class="col-md-4">
-         <div class="card mb-4" style="height: 100%;">
-            <img src="images/4p1.jpg" class="card-img-top" alt="Flight Price Prediction Model">
-            <div class="card-body">
-            <h5 class="card-title">Flight Price Prediction Model</h5>
-            <p class="card-text">Predicts flight prices based on various features.</p>
-            <a href="fli_pri.html"  class="btn btn-primary">Read More</a>
-            </div>
-         </div>
-         </div>
-      </div>
-      <br>
-      <div class="row">
-         <div class="col-md-4">
-         <div class="card mb-4" style="height: 100%;">
-            <img src="images/img-1.jpg" class="card-img-top" alt="Potato Leafs Disease Classification">
-            <div class="card-body">
-            <h5 class="card-title">Potato Leafs Disease Classification</h5>
-            <p class="card-text">Classifies potato leaf diseases using CNN.</p>
-            <a href="patato_cnn.html"  class="btn btn-primary">Read More</a>
-            </div>
-         </div>
-         </div>
-         <div class="col-md-4">
-         <div class="card mb-4" style="height: 100%;">
-            <img src="images/2p1.jpg" class="card-img-top" alt="Documents Classification">
-            <div class="card-body">
-            <h5 class="card-title">Documents Classification</h5>
-            <p class="card-text">Classifies documents into predefined categories.</p>
-            <a href="cls_doc.html" class="btn btn-primary">Read More</a>
-            </div>
-         </div>
-         </div>
-         <div class="col-md-4">
-            <div class="card mb-4" style="height: 100%;">
-               <img src="images/6p3.png" class="card-img-top" alt="Fish Classification">
-               <div class="card-body">
-               <h5 class="card-title">Fish Classification</h5>
-               <p class="card-text">Fish Classification complete project with DVC pipline</p>
-               <a href="cls_fish.html" class="btn btn-primary">Read More</a>
-               </div>
-            </div>
-            </div>
-      </div>
-
-
-
-            <br><br>
-            <div class="seemore_bt"><a href="#">See More</a></div>
-         </div>
-      </div> -->
-
-
-      <div class="portfolio_section layout_padding" id="portfolio">
-         <div class="container">
-            <h1 class="portfolio_taital">My <span class="portfolio_taital_1">Portfolio</span></h1>
-      
-             <!-- Ai Automation Section -->
-             <br>
-            <div class="section" id="computer-vision">
-               <br><br><hr>
-               <h2 class="portfolio_taital" style="font-size: 24px;"  >Ai Automation & Workflows</h2>
-               <br><hr>
-               <div class="scroll-container">
-                  <div class="scroll-wrapper">
-                   <div class="scroll-content">
-
-
-                        <div class="card">
-                        <video autoplay muted loop>
-                           <source src="images/sm_auto.mp4" type="video/mp4">
-                        </video>
-                        <div class="card-body">
-                           <h5>Automated Content Idea Generator & Social Media Poster with Approvals in n8n</h5>
-                           <p>This project demonstrates how to fully automate your <strong>content pipeline</strong> using <strong>n8n</strong>.</p>
-                           <a href="bilal_n8n_sm_auto.html"  class="btn btn-primary">Read More</a>
-                        </div>
-                     </div>
-
-
-
-
-                       <div class="card">
-                        <video autoplay muted loop>
-                           <source src="images/meeting_booking.mp4" type="video/mp4">
-                        </video>
-                        <div class="card-body">
-                           <h5>AI Meeting Booking Agent with Voice & Chat using n8n</h5>
-                           <p>the goal is to automate the entire meeting booking process—whether a user calls or chats.</p>
-                           <a href="bilal_n8n_meeting_booking.html"  class="btn btn-primary">Read More</a>
-                        </div>
-                     </div>
-
-
-
-
-                      <div class="card">
-                        <video autoplay muted loop>
-                           <source src="images/rag_2.mp4" type="video/mp4">
-                        </video>
-                        <div class="card-body">
-                           <h5>RAG AI Agent for Dynamic Website Knowledge Base</h5>
-                           <p>Built a RAG AI agent that auto-updates product and organization details on the website.</p>
-                           <a href="bilal_n8n_rag_2.html"  class="btn btn-primary">Read More</a>
-                        </div>
-                     </div>
-
-
-                      <div class="card">
-                        <video autoplay muted loop>
-                           <source src="images/blog_auto.mp4" type="video/mp4">
-                        </video>
-                        <div class="card-body">
-                           <h5>Automated Blog & Social Media Content Creator with Google Sheets and n8n</h5>
-                           <p>The goal is to fully automate your content pipeline: plan topics in Google Sheets, let AI generate blog posts with images.</p>
-                           <a href="bilal_n8n_blog_auto.html"  class="btn btn-primary">Read More</a>
-                        </div>
-                     </div>
-
-
-
-
-
-                     <div class="card">
-                        <video autoplay muted loop>
-                           <source src="n8n_bilal/hiring_automation.mp4" type="video/mp4">
-                        </video>
-                        <div class="card-body">
-                           <h5>AI-Powered Hiring Automation System</h5>
-                           <p>I developed a fully automated end-to-end hiring pipeline using n8n, integrated with Slack, Airtable, Vapi/Twilio, job board APIs, and Google Calendar.</p>
-                           <a href="bilal_n8n_hiring_automation.html"  class="btn btn-primary">Read More</a>
-                        </div>
-                     </div>
-
-                     <div class="card">
-                        <video autoplay muted loop>
-                           <source src="n8n_bilal/Rag_AI_Agent.mp4" type="video/mp4">
-                        </video>
-                        <div class="card-body">
-                           <h5>Supabase and Postgres for RAG Agent | Google Drive API</h5>
-                           <p>I have set up Postgres and Supabase credentials in n8n to get your RAG (Retrieval-Augmented Generation) agent with memory up and running in no time!</p>
-                           <a href="bilal_n8n_rag_agent.html"  class="btn btn-primary">Read More</a>
-                        </div>
-                     </div>
-
-                     <div class="card">
-                        <video autoplay muted loop>
-                           <source src="n8n_bilal/human_in_loop.mp4" type="video/mp4">
-                        </video>
-                        <div class="card-body">
-                           <h5>Human In The Loop Sales Team</h5>
-                           <p>I built a Human In The Loop Sales Team that waits for feedback and approval in n8n.</p>
-                           <a href="bilal_n8n_human_in_loop.html"  class="btn btn-primary">Read More</a>
-                        </div>
-                     </div>
-
-                     <div class="card">
-                        <video autoplay muted loop>
-                           <source src="n8n_bilal/firecrawl.mp4" type="video/mp4">
-                        </video>
-                        <div class="card-body">
-                           <h5>AI Agent Can Scrape and Screenshot the Web</h5>
-                           <p>I have built a powerful AI agent using Firecrawl’s new /search endpoint.</p>
-                           <a href="bilal_n8n_firecrawl.html"  class="btn btn-primary">Read More</a>
-                        </div>
-                     </div>
-
-                     <div class="card">
-                        <video autoplay muted loop>
-                           <source src="n8n_bilal/n8n_short_creation.mp4" type="video/mp4">
-                        </video>
-                        <div class="card-body">
-                           <h5>I Built a Fully Automated Viral Shorts System</h5>
-                           <p>I created a system that generates ideas, produces realistic images, edits cinematic videos with sound design, and automatically posts to Instagram, YouTube Shorts, and TikTok.</p>
-                           <a href="bilal_n8n_short_creation.html"  class="btn btn-primary">Read More</a>
-                        </div>
-                     </div>
-
-                     <div class="card">
-                        <video autoplay muted loop>
-                           <source src="n8n_bilal/n8n_browser_agent.mp4" type="video/mp4">
-                        </video>
-                        <div class="card-body">
-                           <h5>Ultimate Browser Agent with No Code (n8n + Airtop)</h5>
-                           <p>This AI agent can use a computer just like a human would. It understands your instructions, spins up a live browser, and then clicks, types, and navigates the screen.</p>
-                           <a href="bilal_n8n_browser_agent.html"  class="btn btn-primary">Read More</a>
-                        </div>
-                     </div>
-
-                       <div class="card">
-                        <video autoplay muted loop>
-                           <source src="n8n_bilal/smc.mp4" type="video/mp4">
-                        </video>
-                        <div class="card-body">
-                           <h5>I Built a Marketing Team with One AI Agent and No Code</h5>
-                           <p>Automate all key marketing tasks—content writing, image creation, video generation, and posting—using one AI agent in n8n, reducing manual workload while maintaining consistent, high-quality marketing output.</p>
-                           <a href="bilal_n8n_smc.html"  class="btn btn-primary">Read More</a>
-                        </div>                        
-                     </div>
-
-
-                  </div>
-
-
-                  </div>
-                  <button class="scroll-btn scroll-left">❮</button>
-                  <button class="scroll-btn scroll-right">❯</button>
-               </div>
-            </div>
-            <br>
-            <div class="seemore_bt"><a href="n8n_bilal.html">See ALL</a></div>
-      
-
-
-
-
-            <!-- Computer Vision Section -->
-             <br>
-            <div class="section" id="computer-vision">
-               <br><br><hr>
-               <h2 class="portfolio_taital" style="font-size: 24px;"  >Computer Vision</h2>
-               <br><hr>
-               <div class="scroll-container">
-                  <div class="scroll-wrapper">
-                     <div class="scroll-content">
-                        <div class="card">
-                           <video autoplay muted loop>
-                              <source src="images/cvp1.mp4" type="video/mp4">
-                           </video>
-                           <div class="card-body">
-                              <h5>Filled Ready Bottles Counter</h5>
-                              <p>Counts filled bottles using YOLO model.</p>
-                              <a href="bottle_counter.html"  >Read More</a>
-                           </div>
-                        </div>
-                        <div class="card">
-                           <video autoplay muted loop>
-                              <source src="images/tranner.mp4" type="video/mp4">
-                           </video>
-                           <div class="card-body">
-                              <h5>Human Exercise and Training Posture Finder</h5>
-                              <p>Checks exercise postures using YOLO.</p>
-                              <a href="exercise_posture.html"  >Read More</a>
-                           </div>
-                        </div>
-                        <div class="card">
-                           <video autoplay muted loop>
-                              <source src="images/virtual_keyboard_demo.mp4" type="video/mp4">
-                           </video>
-                           <div class="card-body">
-                              <h5>Virtual Keyboard</h5>
-                              <p>Built a Virtual Keyboard with Hand Gestures.</p>
-                              <a href="virtual_k.html"  >Read More</a>
-                           </div>
-                        </div>
-                        <div class="card">
-                           <video autoplay muted loop>
-                              <source src="images/traffic.mp4" type="video/mp4">
-                           </video>
-                           <div class="card-body">
-                              <h5>Traffic Detail Analysis</h5>
-                              <p>Traffic Detail Analysis Computer vision project.</p>
-                              <a href="traffic_a.html"  >Read More</a>
-                           </div>
-                        </div>
-                        <div class="card">
-                           <video autoplay muted loop>
-                              <source src="images/puzzle_g.mp4" type="video/mp4">
-                           </video>
-                           <div class="card-body">
-                              <h5>Puzzle Game</h5>
-                              <p>Puzzle Game with Hand Gesture Control.</p>
-                              <a href="puzzle_g.html"  >Read More</a>
-                           </div>
-                        </div>
-                        <div class="card">
-                           <video autoplay muted loop>
-                              <source src="images/face_r.mp4" type="video/mp4">
-                           </video>
-                           <div class="card-body">
-                              <h5>Face Recognition Attendance System</h5>
-                              <p>Employee Attendance Management System with Face Recognition.</p>
-                              <a href="face_r.html"  >Read More</a>
-                           </div>
-                        </div>
-                        <div class="card">
-                           <video autoplay muted loop>
-                              <source src="images/font_c.mp4" type="video/mp4">
-                           </video>
-                           <div class="card-body">
-                              <h5>Font Family & Tag Prediction</h5>
-                              <p>Font Family & Tag Prediction from font files.</p>
-                              <a href="font_c.html"  >Read More</a>
-                           </div>
-                        </div>
-                        <div class="card">
-                           <video autoplay muted loop>
-                              <source src="images/virtual_keyboard_demo.mp4" type="video/mp4">
-                           </video>
-                           <div class="card-body">
-                              <h5>Virtual Keyboard</h5>
-                              <p>Built a Virtual Keyboard with Hand Gestures.</p>
-                              <a href="virtual_k.html"  >Read More</a>
-                           </div>
-                        </div>
-                       
-
-
-
-
-
-
-
-                     </div>
-                  </div>
-                  <button class="scroll-btn scroll-left">❮</button>
-                  <button class="scroll-btn scroll-right">❯</button>
-               </div>
-            </div>
-            <br>
-            <div class="seemore_bt"><a href="portfolio.html?category=computer-vision">See ALL</a></div>
-      
-            <!-- Image Classification Section -->
-            
-            <div class="section" id="image-classification">
-               <br><hr>
-               <h2 class="portfolio_taital" style="font-size: 24px;" >Image Classification / CNN </h2>
-               <br><hr>
-               <div class="scroll-container">
-                  <div class="scroll-wrapper">
-                     <div class="scroll-content">
-                        <div class="card">
-                           <img src="images/img-1.jpg" alt="Potato Leafs Disease Classification">
-                           <div class="card-body">
-                              <h5>Potato Leafs Disease Classification</h5>
-                              <p>Classifies potato leaf diseases using CNN.</p>
-                              <a href="patato_cnn.html"  >Read More</a>
-                           </div>
-                        </div>
-                       
-                        <div class="card">
-                           <img src="images/6p3.png" alt="Fish Classification">
-                           <div class="card-body">
-                              <h5>Fish Classification</h5>
-                              <p>Fish Classification complete project with DVC pipeline.</p>
-                              <a href="cls_fish.html"  >Read More</a>
-                           </div>
-                        </div>
-                        <div class="card">
-                           <video autoplay muted loop>
-                              <source src="images/font_c.mp4" type="video/mp4">
-                           </video>
-                           <div class="card-body">
-                              <h5>Font Family Classification</h5>
-                              <p>Font Family Classification from the font files.</p>
-                              <a href="font_c.html"  >Read More</a>
-                           </div>
-                        </div>
-                        
-
-
-                     </div>
-                  </div>
-                  <button class="scroll-btn scroll-left">❮</button>
-                  <button class="scroll-btn scroll-right">❯</button>
-               </div>
-            </div>
-            <br>
-            <div class="seemore_bt"><a href="portfolio.html?category=image-classification">See ALL</a></div>
-      
-            <!-- Data Science Section -->
-             
-            <div class="section" id="data-science">
-               <br><hr>
-               <h2 class="portfolio_taital" style="font-size: 24px;" >Data Science ( DL / ML )</h2>
-               <br><hr>
-               <div class="scroll-container">
-                  <div class="scroll-wrapper">
-                     <div class="scroll-content">
-                        <div class="card">
-                           <img src="images/5p1.png" alt="Cold Email Generator">
-                           <div class="card-body">
-                              <h5>Cold Email Generator with LLM</h5>
-                              <p>Generates personalized cold emails.</p>
-                              <a href="col_email.html"  >Read More</a>
-                           </div>
-                        </div>
-                        <div class="card">
-                           <img src="images/3p1.png" alt="Customer Segmentation & Analysis">
-                           <div class="card-body">
-                              <h5>Customer Segmentation & Analysis</h5>
-                              <p>Segments customers based on their transaction behavior.</p>
-                              <a href="cus_seg.html"  >Read More</a>
-                           </div>
-                        </div>
-                        <div class="card">
-                           <img src="images/4p1.jpg" alt="Flight Price Prediction Model">
-                           <div class="card-body">
-                              <h5>Flight Price Prediction Model</h5>
-                              <p>Predicts flight prices based on various features.</p>
-                              <a href="fli_pri.html"  >Read More</a>
-                           </div>
-                        </div>
-                        <div class="card">
-                           <img src="images/2p1.jpg" alt="Documents Classification">
-                           <div class="card-body">
-                              <h5>Documents Classification</h5>
-                              <p>Classifies documents into predefined categories.</p>
-                              <a href="cls_doc.html"  >Read More</a>
-                           </div>
-                        </div>
-
-
-
-
-                     </div>
-                  </div>
-                  <button class="scroll-btn scroll-left">❮</button>
-                  <button class="scroll-btn scroll-right">❯</button>
-               </div>
-            </div>
-      
-            <br>
-            <div class="seemore_bt"><a href="portfolio.html?category=deep-learning">See ALL</a></div>
-         </div>
-      </div>
-      
-      <script>
-         const sections = document.querySelectorAll('.section');
-         sections.forEach(section => {
-            const scrollWrapper = section.querySelector('.scroll-wrapper');
-            const scrollContent = section.querySelector('.scroll-content');
-            const scrollLeftBtn = section.querySelector('.scroll-left');
-            const scrollRightBtn = section.querySelector('.scroll-right');
-      
-            let autoScrollInterval;
-            let scrollAmount = 0;
-            const scrollStep = 320;
-      
-            function startAutoScroll() {
-               autoScrollInterval = setInterval(() => {
-                  scrollAmount += scrollStep;
-                  if (scrollAmount >= scrollContent.scrollWidth - scrollWrapper.clientWidth) {
-                     scrollAmount = 0;
-                  }
-                  scrollWrapper.style.transform = `translateX(-${scrollAmount}px)`;
-               }, 3000);
-            }
-      
-            function stopAutoScroll() {
-               clearInterval(autoScrollInterval);
-            }
-      
-            scrollRightBtn.addEventListener('click', () => {
-               stopAutoScroll();
-               scrollAmount += scrollStep;
-               if (scrollAmount >= scrollContent.scrollWidth - scrollWrapper.clientWidth) {
-                  scrollAmount = 0;
-               }
-               scrollWrapper.style.transform = `translateX(-${scrollAmount}px)`;
-            });
-      
-            scrollLeftBtn.addEventListener('click', () => {
-               stopAutoScroll();
-               scrollAmount -= scrollStep;
-               if (scrollAmount < 0) {
-                  scrollAmount = scrollContent.scrollWidth - scrollWrapper.clientWidth;
-               }
-               scrollWrapper.style.transform = `translateX(-${scrollAmount}px)`;
-            });
-      
-            const observer = new IntersectionObserver(entries => {
-               entries.forEach(entry => {
-                  if (entry.isIntersecting) {
-                     startAutoScroll();
-                  } else {
-                     stopAutoScroll();
-                  }
-               });
-            });
-            observer.observe(section);
-         });
-      </script>
-      
-
-
-
-
-
-
-
-
-
-      
-      <div class="contact_section layout_padding" id="contact">
-         <div class="container">
-             <div class="row">
-                 <div class="col-sm-12">
-                     <h1 class="contact_taital">My <span class="contact_taital_1">Contact</span></h1>
-                 </div>
-             </div>
-             <div class="contact_section_2">
-                 <div class="row">
-                     <div class="col-md-12">
-                         <div class="contact_info">
-                             <!-- Email -->
-                             <div class="contact_item">
-                                 <!-- <i class="fas fa-envelope"></i> -->
-                                 <span>Email: &nbsp;&nbsp;&nbsp;&nbsp; &nbsp;&nbsp;<a href="mailto:devmbm2@gmail.com">devmbm2@gmail.com</a></span>
-                             </div>
-                             
-                             <!-- Phone Number -->
-                             <div class="contact_item">
-                                 <!-- <i class="fas fa-phone-alt"></i> -->
-                                 <span>Phone:&nbsp;&nbsp; &nbsp;&nbsp; &nbsp;&nbsp;<a href="tel:+923034105303">+923034105303</a></span>
-                             </div>
-                             
-                             <!-- Address -->
-                             <div class="contact_item">
-                                 <!-- <i class="fas fa-map-marker-alt"></i> -->
-                                 <span>Address: &nbsp;&nbsp; Lahore, Punjab, Pakistan</span>
-                             </div>
-                         </div>
-                     </div>
-                 </div>
-             </div>
-         </div>
-     </div>
-     
-     <!-- Font Awesome CDN for icons -->
-     <script src="https://kit.fontawesome.com/a076d05399.js"></script>
-     
-  
-      <div class="footer_section">
-         <div class="container">
-            <div class="location_text">
-               <ul>
-                  <li>
-                     <a href="tel:+923034105303"><i class="fa fa-phone" aria-hidden="true"></i></a>
-                 </li>
-                 <li>
-                     <a href="mailto:devmbm2@gmail.com"><i class="fa fa-envelope" aria-hidden="true"></i></a>
-                 </li>
-               </ul>
-            </div>
-         </div>
-      </div>
-      <!-- footer section end -->
-      <!-- copyright section start -->
-      <div class="copyright_section">
-         <div class="container">
-            <p class="copyright_text">2022 All Rights Reserved. Design by Muhammad Bilal Manzoor</p>
-         </div>
-      </div>
-      <!-- copyright section end -->
-      <!-- Javascript files-->
-      <script src="js/jquery.min.js"></script>
-      <script src="js/popper.min.js"></script>
-      <script src="js/bootstrap.bundle.min.js"></script>
-      <script src="js/jquery-3.0.0.min.js"></script>
-      <script src="js/plugin.js"></script>
-      <!-- sidebar -->
-      <script src="js/jquery.mCustomScrollbar.concat.min.js"></script>
-      <script src="js/custom.js"></script>
-      <!-- GSAP -->
-      <script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.9.1/gsap.min.js"></script>
-      <script>
-         $('#myCarousel').carousel({
-            interval: false
-         });
-         
-         //scroll slides on swipe for touch enabled devices
-         
-         $("#myCarousel").on("touchstart", function(event){
-         
-            var yClick = event.originalEvent.touches[0].pageY;
-            $(this).one("touchmove", function(event){
-         
-                var yMove = event.originalEvent.touches[0].pageY;
-                if( Math.floor(yClick - yMove) > 1 ){
-                    $(".carousel").carousel('next');
-                }
-                else if( Math.floor(yClick - yMove) < -1 ){
-                    $(".carousel").carousel('prev');
-                }
-            });
-            $(".carousel").on("touchend", function(){
-                $(this).off("touchmove");
-            });
-         });
-      </script>
-
-         <script>
-            document.getElementById('expandSkillsBtn').addEventListener('click', function(event) {
-               event.preventDefault();
-               var skillSkills = document.querySelectorAll('.app_icon_1');
-               var skill_icons = document.querySelectorAll('.app_icon');
-               var expandBtn = document.getElementById('expandSkillsBtn');
-               var isExpanded = false;
-
-               skillSkills.forEach(function(detail, index) {
-               if (detail.style.display === 'none') {
-                  detail.style.display = 'block';
-                  skill_icons[index].style.display = 'none';
-                  isExpanded = true;
-               } else {
-                  detail.style.display = 'none';
-                  skill_icons[index].style.display = 'block';
-               }
-               });
-
-               if (isExpanded) {
-               expandBtn.textContent = 'Collapse Skills';
-               } else {
-               expandBtn.textContent = 'Expand Skills';
-               }
-            });
-
-         
-         
-         
-   //          gsap.registerPlugin(ScrollTrigger);
-
-   //            // Animate only buttons with the class .readmore_btn
-   //  gsap.utils.toArray('.readmore_bt , .col-md-4 , .about_text , .about_box   , .contact_item   , .seemore_bt , .box_main , .portfolio_item').forEach((button) => {
-   //    gsap.fromTo(
-   //      button,
-   //      { opacity: 0, scale: 0.5 }, // Start hidden and shrunken
-   //      {
-   //        opacity: 1,
-   //        scale: 1, // End at normal size
-   //        duration: 0.1,
-   //        ease: 'elastic.out(0.5, 0.2)', // Elastic bounce effect
-   //        scrollTrigger: {
-   //          trigger: button, // Trigger animation when the button enters view
-   //          start: 'top 80%',
-   //          end: 'top 50%',
-   //          toggleActions: 'play none none reverse',
-   //        },
-   //      }
-   //    );
-   //  });
-
-
-
-         </script>
-   </body>
+</section>
+
+<section id="experience">
+  <div id="tunnel">
+    <div class="stick">
+      <div class="t-head"><h2 class="wide">Experience</h2><p class="lede">From AI engineering to leading CRM and automation.</p></div>
+      <div class="stage" id="stage"></div>
+      <div class="rail" id="rail"></div>
+    </div>
+  </div>
+</section>
+
+<section id="skills">
+  <div id="ring">
+    <div class="stick">
+      <div class="r-head"><h2 class="wide">Skills</h2><p class="lede">The stack behind every project below.</p></div>
+      <div class="carousel" id="carousel"></div>
+    </div>
+  </div>
+</section>
+
+<section class="band" id="work">
+  <div class="in-w">
+    <h2 class="wide">Selected work</h2>
+    <p class="lede">Case studies, video walkthroughs and live demos, grouped by platform.</p>
+    <div class="tabs" id="tabs" role="toolbar" aria-label="Filter projects"></div>
+    <div class="grid" id="grid"></div>
+    <p class="note">Case studies open in Google Docs, walkthroughs on Loom or Google Drive, and live demos on the original portfolio site.</p>
+  </div>
+</section>
+
+<section class="band" id="contact">
+  <div class="in-w two">
+    <div class="edu">
+      <h2 class="wide">Education</h2>
+      <b>Bachelor of Science in Computer Science</b>
+      <p class="lede">University of Education, Lahore · October 2015 – June 2019</p>
+      <span class="grade">Grade A+</span>
+    </div>
+    <div>
+      <h2 class="wide">Contact</h2>
+      <p class="lede">WhatsApp: <a href="https://wa.me/923034105303" target="_blank" rel="noopener">+92 303 4105303</a><br>Email: <a href="mailto:devmbm2@gmail.com">devmbm2@gmail.com</a><br>LinkedIn: <a href="https://www.linkedin.com/in/m-bilal-manzoor-8506b8286" target="_blank" rel="noopener">m-bilal-manzoor-8506b8286</a></p>
+      <h2 class="wide" style="margin-top:28px">Languages of work</h2>
+      <p class="lede">Python, JavaScript and SQL; REST APIs, webhooks and OAuth; Docker and Kubernetes for shipping models; Monday.com, ClickUp, Jira, Airtable and Notion for running the work.</p>
+    </div>
+  </div>
+</section>
+
+<section class="band close">
+  <div class="in-w">
+    <div>
+    <h2 class="wide">Let's automate your business.</h2>
+    <p class="lede">CRM implementation, workflow automation and AI agents — from first audit to running system.</p>
+    <div class="row">
+      <a class="btn" href="https://www.linkedin.com/in/m-bilal-manzoor-8506b8286" target="_blank" rel="noopener">Message on LinkedIn</a>
+      <a class="btn ghost" href="https://wa.me/923034105303" target="_blank" rel="noopener">WhatsApp +92 303 4105303</a>
+      <a class="btn ghost" href="mailto:devmbm2@gmail.com">devmbm2@gmail.com</a>
+    </div>
+    </div>
+    <img class="face" src="media/me.jpg" alt="M. Bilal Manzoor" width="200" height="200" loading="lazy">
+  </div>
+</section>
+<footer><span>© 2026 M. Bilal Manzoor</span><span>WhatsApp +92 303 4105303 · devmbm2@gmail.com</span></footer>
+
+<dialog id="pop" aria-labelledby="popT"><div class="pop-h"><div><small id="popK"></small><h3 id="popT"></h3></div><button class="x" type="button" id="popX" aria-label="Close">&times;</button></div><div class="pop-m" id="popM"></div><div class="pop-b"><p id="popD"></p><span class="chips" id="popC"></span><p class="note" id="popN"></p><div><a class="btn ghost" id="popO" href="#" target="_blank" rel="noopener">Open in new tab</a></div></div></dialog>
+<div class="fab"><a class="btn" id="cvBtn" href="cv.pdf" download="M-Bilal-Manzoor-CV.pdf"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 4v11M7 10l5 5 5-5M5 20h14"/></svg>Download CV</a><button class="up" id="up" type="button" aria-label="Back to top">&#8593;</button></div>
+<script>
+{
+const reduce = matchMedia('(prefers-reduced-motion: reduce)').matches;
+if (reduce) document.documentElement.classList.add('rm');
+const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const clamp = (v,a,b) => Math.max(a, Math.min(b, v));
+
+/* ---------- data ---------- */
+const jobs = [
+  {when:'Oct 2026 – Present', role:'CTO · CRM Specialist & AI Automation Expert', co:'JayTech AI', pts:['Lead CRM implementation, customization and automation solutions.','Design AI-powered workflows, agents and business process automations.','Integrate CRM platforms, communication tools and third-party apps.','Build scalable automation with n8n, Make, Zapier and APIs.']},
+  {when:'Dec 2025 – Aug 2026', role:'CRM Specialist & AI Automation Expert', co:'ZAPTA Technologies', pts:['Designed and implemented business automation workflows in n8n, Make and Zapier.','Customized and integrated Attio, GoHighLevel, HubSpot, SuiteCRM and Salesforce.','Developed AI-powered workflows and third-party API integrations.','Optimized operations with Monday.com and ClickUp.']},
+  {when:'Jun 2022 – Nov 2025', role:'CRM & Workflow Automation Specialist', co:'Helfertech', pts:['Developed and maintained automation workflows in n8n, Make and Zapier.','Implemented CRM customization, workflow automation and API integrations.','Built AI-powered automations and integrated business applications.','Improved efficiency through process optimization and troubleshooting.']},
+  {when:'Jun 2020 – May 2022', role:'Artificial Intelligence Engineer', co:'Techlobz Software Solutions', pts:['AI and ML solutions with Python, TensorFlow and PyTorch.','Computer vision, NLP, AI agents and intelligent search.','Scalable ML pipelines with Docker, CI/CD and cloud platforms.','Integrated models with applications through REST APIs.']},
+  {when:'Jun 2019 – May 2020', role:'Artificial Intelligence Intern', co:'House of Professionals', pts:['Machine learning, computer vision and NLP projects.','Object detection and document classification solutions.','AI model development and deployment.']}
+];
+const skills = [
+  ['CRM platforms',['Attio','HubSpot','GoHighLevel','Zoho CRM','Pipedrive','Salesforce','SuiteCRM','Odoo']],
+  ['Workflow automation',['n8n','Make','Zapier']],
+  ['AI & LLMs',['OpenAI','ChatGPT','Claude','AI Agents','RAG','Conversational AI','Voice Agents']],
+  ['Integrations',['REST APIs','Webhooks','OAuth','Third-party integrations']],
+  ['Programming',['Python','JavaScript','SQL']],
+  ['Project management',['Monday.com','ClickUp','Jira','Airtable','Notion']],
+  ['Machine learning',['TensorFlow','PyTorch','Computer Vision','NLP','Docker','Kubernetes']]
+];
+const D = id => 'https://docs.google.com/document/d/' + id + '/edit';
+const L = id => 'https://www.loom.com/share/' + id;
+const G = id => 'https://drive.google.com/file/d/' + id + '/view';
+const S = p => 'https://devmbm2.github.io/Portfolio/' + p + '.html';
+const cats = {crm:'CRM', n8n:'n8n & AI agents', make:'Make.com', zap:'Zapier', ai:'AI / ML'};
+const types = {doc:['Case study','Read case study'], vid:['Video walkthrough','Watch walkthrough'], demo:['Live demo','Open demo']};
+const work = [
+  ['crm','doc','Axora Property Group, Bali','End-to-end CRM automation system for a property group.','GHL, n8n, Notion, Fathom AI, Discord',D('1d6pHW4NwGMMQa2Wdw-eeV-Bw5G4IvYm4'),1],
+  ['crm','doc','VisionDev real-estate fund','Operating system for a Montreal multifamily fund: properties, acquisitions, investors and KPIs.','Monday.com, Zapier, Google Analytics, Facebook Ads API, Trello',D('111VUGg3ZE6M94s47ADxEnNpiw3rDeZ91'),1],
+  ['crm','vid','JayTech AI multi-client CRM','Multi-client GoHighLevel with AI voice and chat agents and omnichannel workflows.','GHL, OpenAI, Make, Zapier, SMS, Email',L('524753aa4e4846e889e38e3551e6ccfb'),1],
+  ['crm','doc','HubSpot CRM implementation','Marketing, Sales and Service Hub design for a B2B cybersecurity SaaS.','HubSpot',D('1pWYlNQbxVhbbWl6GoRuXPqfJ7peB7kRK'),1],
+  ['crm','vid','Attio CRM & outreach setup','Workspace architecture, pipelines, reply detection and multi-channel outreach.','Attio, n8n, Gmail, Calendly',G('1d1BI5FhJaN2OKfhXj2cDRfC6A6APZ7db'),1],
+  ['crm','doc','GoHighLevel AI Agent with n8n','AI agent running inside GoHighLevel, orchestrated through n8n.','GHL, n8n',D('1BHLrgHlg5fq50gSH-WqrO5JgimdptFPJ')],
+  ['crm','doc','CRM & Automation Services','GHL setup, CRM migration, funnels and forms, email campaigns, A2P verification, pipelines and payments.','GHL, Funnels, A2P',D('1pFGGw3ajBKqV40xZ8O0Iw7YNPpX31qJ6')],
+  ['crm','vid','Whole business on GoHighLevel','Set up, configured and automated a client’s entire business in GHL.','GHL, AI agents, n8n, Referly, BillionMail',G('1jYXgI98yBdhffML1kfOhi3uFX7eviArV')],
+  ['crm','vid','GHL marketing & client management','Social and email marketing automation, auto blog posting, appointment booking and lead management.','GHL, Email, Social',L('5884ad307af54f538cc0e8ab1115bd9f')],
+  ['crm','doc','NovaSales Agency on Zoho','CRM implementation and multi-tool automation.','Zoho CRM, Zapier',D('1PZ3Oo88sO7tSsNQymLzvQBjWoag5wUvSiM--yROppLw')],
+  ['crm','doc','Mountain Rose Realty','Real-estate operations and workflow automation on Airtable.','Airtable',D('148picGzfKaBGAUP0gRGAkRIiQE-nVIM5')],
+  ['crm','doc','Shopify ops dashboards','Automation and dashboard implementation for a Shopify store.','Shopify, Zapier, Monday.com',D('1rk6to2UBplYGqQ6CyhHfAE7rvp1xSPhK')],
+  ['crm','vid','Attio lead categorisation','Prospects exported into Attio and auto-classified by an AI field.','Attio, Wiza',L('5ac2ca49a31348c7aef1f76dc19eefa9')],
+  ['n8n','doc','MyDose healthcare platform','Operating system for a US longevity clinic: patients, clinical workflows, AI-assisted diagnostics, pharmacy, billing and compliance.','n8n, Attio, Supabase, Twilio, OpenAI, GHL, Lovable',D('1FPgODJG8NtXgEy18HrO8r9mzWpf4sr1x')],
+  ['n8n','doc','ElevateX AI Voice Agent','Voice agent that answers, qualifies and books into the calendar.','Retell AI, n8n, Airtable, Google Calendar',D('134upqTRLaelvbqgfcBEQzYeCcHdIbANBi4CRsdnNkdg')],
+  ['n8n','doc','Yoga studio voice booking','Conversational agent that checks class availability and books it.','Retell AI, n8n, WhatsApp, Google Calendar',D('1sM_TikGTUuAW6x4TgPGJIox5hRz4BVoB')],
+  ['n8n','doc','AI Personal Assistant','Automated scheduling, contact management and email communication.','n8n, Groq, Llama 3.3 70B',D('1J3o--62yESgWY71zwOtBWd3N116rxyQCFkD12Xus7xw')],
+  ['n8n','vid','n8n workflow portfolio','Tour of production workflows: email platforms, referrals, webhooks and event scrapers.','n8n, Klaviyo, BillionMail, Referly, APIs',L('1d054831a7e9470ab1fe5d45c5a2c66d')],
+  ['n8n','vid','Local RAG agent','Documents embedded into a vector database and retrieved by an agent.','n8n, Vector DB, Notion, Twilio',L('01aa8aef3f7f41e58cae2f799c6b3f9a')],
+  ['n8n','demo','AI meeting booking agent','Voice and chat agent that books meetings.','n8n, ElevenLabs, Google Calendar, Zoom',S('bilal_n8n_meeting_booking')],
+  ['n8n','demo','AI hiring automation','Screens applicants and keeps the team updated.','n8n, Slack, OpenAI',S('bilal_n8n_hiring_automation')],
+  ['n8n','demo','Human-in-the-loop AI sales team','Sales agents that pause for human approval.','n8n, OpenAI',S('bilal_n8n_human_in_loop')],
+  ['n8n','demo','A marketing team in one AI agent','One agent covering a team’s marketing tasks.','n8n, OpenAI',S('bilal_n8n_smc')],
+  ['n8n','demo','Blog & social content creator','Content created from a Google Sheet and published.','n8n, Google Sheets, OpenAI',S('bilal_n8n_blog_auto')],
+  ['n8n','demo','Content ideas & social poster','Generates ideas and posts them after approval.','n8n, OpenAI, Social APIs',S('bilal_n8n_sm_auto')],
+  ['n8n','demo','Viral shorts machine','Fully automated short-video pipeline.','n8n, AI video',S('bilal_n8n_short_creation')],
+  ['n8n','demo','Browser AI agent','No-code agent that browses the web.','n8n, Airtop',S('bilal_n8n_browser_agent')],
+  ['n8n','demo','Web scraping agent','Agent that scrapes and screenshots pages.','n8n, Firecrawl',S('bilal_n8n_firecrawl')],
+  ['n8n','demo','RAG agent with Supabase','Knowledge agent over Google Drive files.','n8n, Supabase, PostgreSQL, Google Drive',S('bilal_n8n_rag_agent_1')],
+  ['n8n','demo','Dynamic website RAG agent','Knowledge base that follows a changing website.','n8n, Supabase, PostgreSQL',S('bilal_n8n_rag_2')],
+  ['make','doc','Quote & invoice automation','ClickUp and Xero connected for quoting and invoicing.','Make.com, ClickUp, Xero',D('18chavLjHG7wyIJy_zW8AmRrQjUCgXOey')],
+  ['make','doc','Make.com operations engine','Central automation across mail, AI, files and team chat.','Make.com, Gmail, OpenAI, Sheets, Drive, Twilio WhatsApp, Slack',D('1xpoCktIc0JA6ZKryu_ADJvCagjfBEW2Z')],
+  ['make','doc','Instagram order pipeline','Order intake, messaging, tracking and follow-ups for a cake pop business.','Make.com, Instagram, Google Forms, Twilio WhatsApp, Monday.com',D('1wcqOwB2WJiUN7Abzvp5bVeinnV0RIZui')],
+  ['make','vid','Task management automation','ClickUp tasks kept in sync with reporting sheets.','Make.com, ClickUp, Google Sheets',L('23f47379a57c483e9432e43fe95dc3e0')],
+  ['zap','doc','AI guest messaging for rentals','OpenAI integrated with Guesty, Booking.com and Airbnb.','Zapier, OpenAI, Guesty, Booking.com, Airbnb',D('1lABj3l9RqvTHTqU7iUOjSXnHPx9JZGZZ')],
+  ['zap','doc','Granola, ClickUp & OpenAI','AI-powered automation from Granola into ClickUp.','Zapier, Granola, ClickUp, OpenAI',D('1QPE75TkziiYQlqw0Y3PdHO3WzcWUij4-')],
+  ['zap','doc','HARO / Connectively outreach','Filters queries and drafts ready-to-send pitches automatically.','Zapier, Gmail, Sheets, OpenAI, JavaScript',D('1PagmtRtqne5rilYpbbW2ktzrM5Duek1f')],
+  ['zap','doc','Overdue task reporting','Automatic overdue-task reports for the team.','Zapier, ClickUp, Google Sheets, Pumble',D('1BrRbhY_r6SZfuytoV91ONzvZ6ypVQAFJ')],
+  ['zap','doc','Daily social auto-posting','Posts from a sheet to Facebook Pages and LinkedIn every day.','Zapier, Google Sheets, Facebook, LinkedIn',D('18qIKSoEbWzzGRA_3TblpGFGc8c0i7w6-')],
+  ['zap','doc','Canva to Buffer scheduling','Sheet rows with Canva images and captions become scheduled posts.','Zapier, Google Sheets, Canva, Buffer',D('19KV7VBFeiYyl-Mq0P0aWrfcTCiP50t8FvMiQNSmrO_E')],
+  ['ai','demo','AI Lawyer Chat','Legal question-answering chatbot.','LLM, Python',S('lawyer1')],
+  ['ai','demo','Medical chatbot','End-to-end medical assistant chatbot.','LLM, RAG, Python',S('medbot')],
+  ['ai','demo','Cold email generator','LLM tool that writes outreach emails.','LLM, Python',S('col_email')],
+  ['ai','demo','Face-recognition staff system','Employee management with face recognition.','Computer Vision, Python',S('face_r')],
+  ['ai','demo','Traffic analysis','Vehicle and traffic analysis with computer vision.','Computer Vision',S('traffic_a')],
+  ['ai','demo','AI trainer','Real-time exercise repetition counter.','Computer Vision, Pose',S('exercise_posture')],
+  ['ai','demo','Bottle counter','Counts filled, ready bottles on a line.','YOLO',S('bottle_counter')],
+  ['ai','demo','Virtual keyboard','Typing with hand gestures.','Computer Vision',S('virtual_k')],
+  ['ai','demo','Gesture puzzle game','Puzzle game controlled by hand gestures.','Computer Vision',S('puzzle_g')],
+  ['ai','demo','Potato leaf disease','Plant disease classification with a CNN.','TensorFlow, CNN',S('patato_cnn')],
+  ['ai','demo','Fish classification','Complete project with a DVC pipeline.','Deep Learning, DVC',S('cls_fish')],
+  ['ai','demo','Document classification','Machine-learning document classifier.','NLP, ML',S('cls_doc')],
+  ['ai','demo','Customer segmentation','Customer groups found by clustering.','ML, Clustering',S('cus_seg')],
+  ['ai','demo','Flight price prediction','Regression model for ticket prices.','ML',S('fli_pri')],
+  ['ai','demo','Font files to CSV','Generator that turns font files into CSV data.','Python',S('font_c')]
+];
+document.getElementById('nProj').textContent = work.length;
+
+/* ---------- hero: 3D automation graph ---------- */
+const cv = document.getElementById('net'), cx = cv.getContext('2d');
+const N = 200, P = [], E = [], adj = [];
+for (let i = 0; i < N; i++) {
+  const y = 1 - (i + .5) / N * 2, r = Math.sqrt(1 - y*y), t = i * 2.39996;
+  P.push([Math.cos(t)*r, y, Math.sin(t)*r]); adj.push([]);
+}
+for (let i = 0; i < N; i++) {
+  const d = P.map((q,j) => [(q[0]-P[i][0])**2 + (q[1]-P[i][1])**2 + (q[2]-P[i][2])**2, j]).sort((a,b) => a[0]-b[0]);
+  for (let k = 1; k <= 3; k++) { const j = d[k][1]; if (!adj[i].includes(j)) { adj[i].push(j); adj[j].push(i); E.push([i,j]); } }
+}
+const pulses = Array.from({length: 46}, () => { const a = Math.floor(Math.random()*N); return {a, b: adj[a][0], t: Math.random()}; });
+let W = 0, H = 0, dpr = 1;
+const size = () => { dpr = Math.min(devicePixelRatio || 1, 2); W = cv.clientWidth; H = cv.clientHeight; cv.width = W*dpr; cv.height = H*dpr; };
+const heroEl = document.getElementById('hero'), heroCopy = document.getElementById('heroCopy'), hint = document.getElementById('hint');
+const caps = [...document.querySelectorAll('.cap')], me = document.getElementById('me');
+const prog = el => { const r = el.getBoundingClientRect(); return clamp(-r.top / Math.max(1, r.height - innerHeight), 0, 1); };
+let last = performance.now();
+const drawNet = now => {
+  const dt = Math.min(.05, (now - last) / 1000); last = now;
+  const p = reduce ? 0 : prog(heroEl);
+  cx.setTransform(dpr,0,0,dpr,0,0); cx.clearRect(0,0,W,H);
+  const ry = now*.00008 + p*3.4, rx = .35 + p*.7, cam = 3.3 - p*2.05;
+  const narrow = W < 720, cxp = W*(narrow ? .5 : .64 - p*.14), cyp = H*(narrow ? .38 : .47);
+  const f = Math.min(W, H) * (narrow ? 1.05 : 1.25);
+  const cy = Math.cos(ry), sy = Math.sin(ry), cX = Math.cos(rx), sX = Math.sin(rx);
+  const pr = P.map(([x,y,z]) => { const x1 = x*cy - z*sy, z1 = x*sy + z*cy, y1 = y*cX - z1*sX, z2 = y*sX + z1*cX, d = z2 + cam;
+    return d < .15 ? null : [cxp + x1*f/d, cyp + y1*f/d, d]; });
+  cx.lineWidth = 1;
+  for (const [i,j] of E) { const a = pr[i], b = pr[j]; if (!a || !b) continue;
+    const al = clamp(1.6/((a[2]+b[2])/2) - .25, .04, .55); cx.strokeStyle = `rgba(244,244,242,${al*.5})`;
+    cx.beginPath(); cx.moveTo(a[0],a[1]); cx.lineTo(b[0],b[1]); cx.stroke(); }
+  for (let i = 0; i < N; i++) { const a = pr[i]; if (!a) continue; const s = clamp(2.6/a[2], .6, 7);
+    cx.fillStyle = i % 9 === 0 ? '#e4002b' : `rgba(244,244,242,${clamp(1.8/a[2]-.1,.15,1)})`;
+    cx.beginPath(); cx.arc(a[0],a[1], i % 9 === 0 ? s*1.5 : s, 0, 6.283); cx.fill(); }
+  for (const q of pulses) { q.t += dt*(.55 + p);
+    if (q.t >= 1) { q.t = 0; const nx = adj[q.b]; q.a = q.b; q.b = nx[Math.floor(Math.random()*nx.length)]; }
+    const a = pr[q.a], b = pr[q.b]; if (!a || !b) continue;
+    const x = a[0] + (b[0]-a[0])*q.t, y = a[1] + (b[1]-a[1])*q.t, s = clamp(3/a[2], 1, 6);
+    cx.fillStyle = '#ff3355'; cx.shadowColor = '#e4002b'; cx.shadowBlur = 12;
+    cx.beginPath(); cx.arc(x, y, s, 0, 6.283); cx.fill(); cx.shadowBlur = 0; }
+  if (!reduce) {
+    const md = f/cam*.9, mo = clamp(1 - (p - .05)*7, 0, 1);
+    me.style.width = me.style.height = md + 'px'; me.style.opacity = mo; me.style.visibility = mo < .01 ? 'hidden' : 'visible';
+    me.style.transform = `translate(${cxp - md/2}px,${cyp - md/2}px)`;
+    heroCopy.style.opacity = clamp(1 - p*9, 0, 1); heroCopy.style.transform = `translateY(${-p*240}px)`;
+    heroCopy.style.visibility = p > .13 ? 'hidden' : 'visible'; hint.style.opacity = clamp(1 - p*14, 0, 1);
+    for (const c of caps) { const a = +c.dataset.a, b = +c.dataset.b, m = .06;
+      const o = p < a ? clamp((p - a + m)/m, 0, 1) : p > b ? clamp((b + m - p)/m, 0, 1) : 1;
+      const k = (p - (a+b)/2) / (b - a);
+      c.style.opacity = o; c.style.translate = `0 ${k*-60}px`; c.style.filter = `blur(${(1-o)*8}px)`; }
+  }
+};
+
+/* ---------- experience tunnel ---------- */
+const stage = document.getElementById('stage'), rail = document.getElementById('rail'), tunnel = document.getElementById('tunnel');
+stage.innerHTML = jobs.map(j => `<article class="job"><span class="when">${esc(j.when)}</span><h3 class="wide">${esc(j.role)}</h3><p class="co">${esc(j.co)}</p><ul>${j.pts.map(x => `<li>${esc(x)}</li>`).join('')}</ul></article>`).join('');
+rail.innerHTML = jobs.map(() => '<i></i>').join('');
+const jobEls = [...stage.children], railEls = [...rail.children];
+const drawTunnel = () => {
+  const p = prog(tunnel), n = jobs.length, narrow = innerWidth < 720;
+  const raw = clamp(p*1.08 - .02, 0, 1) * (n - 1), i0 = Math.min(Math.floor(raw), n - 2), fr = clamp((raw - i0 - .4) / .6, 0, 1);
+  const cur = i0 + fr*fr*(3 - 2*fr);
+  jobEls.forEach((el, i) => { const d = i - cur;
+    let z, o; if (d >= 0) { z = -d*1300; o = d < 1 ? 1 - d*.55 : clamp(.45 - (d-1)*.3, 0, 1); } else { z = -d*700; o = clamp(1 + d*2.6, 0, 1); }
+    const x = narrow ? 0 : (i % 2 ? 1 : -1) * Math.min(d, 2.5) * 120;
+    el.style.transform = `translate3d(${x}px,${-Math.max(d,0)*30}px,${z}px) rotateY(${(i%2?-1:1)*d*9}deg)`;
+    el.style.opacity = o; el.style.visibility = o < .01 ? 'hidden' : 'visible'; el.style.zIndex = 100 - i; });
+  railEls.forEach((el, i) => el.style.setProperty('--f', clamp(cur - i + 1, 0, 1)));
+};
+
+/* ---------- skills ring ---------- */
+const car = document.getElementById('carousel'), ringSec = document.getElementById('ring');
+car.innerHTML = skills.map(([h, xs]) => `<div class="sk"><h3>${esc(h)}</h3><div class="chips">${xs.map(x => `<span class="chip">${esc(x)}</span>`).join('')}</div></div>`).join('');
+const skEls = [...car.children];
+const drawRing = () => {
+  const p = prog(ringSec), n = skEls.length, cw = innerWidth < 600 ? 230 : 280;
+  const R = cw / (2*Math.tan(Math.PI/n)) + 30;
+  car.style.setProperty('--cw', cw + 'px');
+  const rot = -p * 360 * (n - 1) / n;
+  skEls.forEach((el, i) => { const a = i*360/n + rot, c = Math.cos(a*Math.PI/180);
+    el.style.transform = `rotateY(${a}deg) translateZ(${R}px)`; el.style.opacity = clamp(.12 + (c+1)/2*.88, .12, 1); });
+  car.style.transform = `translateZ(${-R*.35}px) rotateX(${-6 + p*6}deg)`;
+};
+
+/* ---------- work grid ---------- */
+const tabs = document.getElementById('tabs'), grid = document.getElementById('grid');
+let cat = 'all';
+try { const s = localStorage.getItem('bm-cat'); if (s && (s === 'all' || cats[s])) cat = s; } catch (e) {}
+const io = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { e.target.classList.add('in'); io.unobserve(e.target); } }), {rootMargin: '0px 0px -8% 0px'});
+const renderTabs = () => {
+  const keys = ['all', ...Object.keys(cats)];
+  tabs.innerHTML = keys.map(k => `<button type="button" data-k="${k}" aria-pressed="${k === cat}">${k === 'all' ? 'All' : esc(cats[k])}<sup>${k === 'all' ? work.length : work.filter(w => w[0] === k).length}</sup></button>`).join('');
+};
+const renderGrid = () => {
+  const list = work.filter(w => cat === 'all' || w[0] === cat);
+  grid.innerHTML = list.map(([c, t, title, desc, tools, url, ft]) => `<div class="card${ft ? ' feat' : ''}" role="button" tabindex="0" data-url="${esc(url)}" aria-label="${esc(title)}: open preview">
+    <span class="pv" data-u="${esc(url)}" data-t="${esc(title)}" data-tools="${esc(tools)}"></span>
+    <span class="type"><b>${ft ? 'Featured · ' : ''}${esc(types[t][0])}</b><span>${esc(cats[c])}</span></span>
+    <h3>${esc(title)}</h3><p>${esc(desc)}</p>
+    <span class="chips">${tools.split(', ').map(x => `<span class="chip">${esc(x)}</span>`).join('')}</span>
+    <span class="go">${t === 'demo' ? 'Watch demo' : esc(types[t][1])}</span></div>`).join('');
+  [...grid.children].forEach((el, i) => { el.style.transitionDelay = (i % 3) * 70 + 'ms'; reduce ? el.classList.add('in') : io.observe(el); pvIO.observe(el.querySelector('.pv')); });
+};
+
+/* ---------- previews: docs scroll, videos autoplay ---------- */
+const framed = (() => { try { return window.top !== window.self; } catch (e) { return true; } })();
+const canEmbed = !framed && !/claude|anthropic/.test(location.hostname);
+const hoverMode = matchMedia('(hover:hover) and (pointer:fine)').matches;
+if (hoverMode) document.documentElement.classList.add('hov');
+const pvHint = hoverMode ? '<span class="play">Hover to preview</span>' : '';
+const demoMedia = {bilal_n8n_meeting_booking:'meeting', bilal_n8n_hiring_automation:'hiring', bilal_n8n_human_in_loop:'hitl', bilal_n8n_smc:'smc', bilal_n8n_blog_auto:'blog', bilal_n8n_sm_auto:'smauto', bilal_n8n_short_creation:'shorts', bilal_n8n_browser_agent:'browser', bilal_n8n_firecrawl:'firecrawl', bilal_n8n_rag_agent_1:'rag1', bilal_n8n_rag_2:'rag2', lawyer1:'lawyer', face_r:'face', traffic_a:'traffic', exercise_posture:'trainer', bottle_counter:'bottle', virtual_k:'vkey', puzzle_g:'puzzle', font_c:'font'};
+const demoImg = {medbot:'medbot', col_email:'coldemail', patato_cnn:'potato', cls_fish:'fish', cls_doc:'doccls', cus_seg:'custseg', fli_pri:'flight'};
+const embed = pv => { if (!canEmbed || !pv.dataset.embed || pv.querySelector('iframe')) return;
+  const f = document.createElement('iframe'); f.src = pv.dataset.embed; f.allow = 'autoplay; fullscreen'; f.tabIndex = -1; f.title = pv.dataset.t + ' video';
+  pv.querySelector('.poster').after(f); };
+const setScale = pv => pv.style.setProperty('--s', pv.clientWidth / 820);
+const fillPv = pv => {
+  const u = pv.dataset.u, t = pv.dataset.t; let m;
+  if ((m = u.match(/Portfolio\/(\w+)\.html/))) {
+    if (demoMedia[m[1]]) { pv.innerHTML = `<video muted loop playsinline preload="metadata" src="media/${demoMedia[m[1]]}.mp4#t=0.5"></video><span class="live">Live demo</span>${pvHint}`; const v = pv.firstChild; v.muted = true; if (!hoverMode) v.play().catch(() => {}); }
+    else pv.innerHTML = `<img src="media/${demoImg[m[1]]}.jpg" alt="" loading="lazy">${pvHint}`;
+  } else if ((m = u.match(/document\/d\/([\w-]+)/))) {
+    const id = m[1], src = id.length > 40 ? `https://docs.google.com/document/d/${id}/preview` : `https://drive.google.com/file/d/${id}/preview`;
+    setScale(pv);
+    pv.innerHTML = canEmbed ? `${pvHint}<span class="sheet"><iframe src="${src}" loading="lazy" tabindex="-1" title="${esc(t)} preview"></iframe></span>`
+      : `${pvHint}<span class="sheet paper"><span class="tl">Case study</span><b>${esc(t)}</b><span>${esc(pv.dataset.tools)}</span>${[92,100,84,96,70,0,100,88,94,60,0,98,90,100,76,86,0,94,100,82,97,66].map(w => w ? `<i style="width:${w}%"></i>` : '<i class="h"></i>').join('')}</span>`;
+  } else if ((m = u.match(/loom\.com\/share\/(\w+)/))) {
+    pv.dataset.embed = `https://www.loom.com/embed/${m[1]}?autoplay=1&muted=1&hideEmbedTopBar=true&hide_owner=true&hide_share=true&hide_title=true&hide_speed=true`;
+    pv.innerHTML = `<span class="poster"><span>Video walkthrough on Loom</span></span><span class="live">Loom</span>${canEmbed ? pvHint : ''}`;
+    if (canEmbed && !hoverMode) embed(pv);
+  } else if ((m = u.match(/drive\.google\.com\/file\/d\/([\w-]+)/))) {
+    pv.dataset.embed = `https://drive.google.com/file/d/${m[1]}/preview`;
+    pv.innerHTML = `<span class="poster"><span>Video walkthrough on Google Drive</span></span>${canEmbed ? pvHint : ''}`;
+    if (canEmbed && !hoverMode) embed(pv);
+  }
+};
+const pvIO = new IntersectionObserver(es => es.forEach(e => {
+  const pv = e.target;
+  if (e.isIntersecting && !pv.dataset.done) { pv.dataset.done = 1; fillPv(pv); }
+  const v = pv.querySelector('video'); if (v && !hoverMode) { if (e.isIntersecting) v.play().catch(() => {}); else v.pause(); }
+}), {rootMargin: '300px 0px'});
+if (hoverMode) {
+  grid.addEventListener('mouseover', e => { const c = e.target.closest('.card'); if (!c || c.contains(e.relatedTarget)) return;
+    const pv = c.querySelector('.pv'); if (!pv.dataset.done) { pv.dataset.done = 1; fillPv(pv); }
+    const v = pv.querySelector('video'); if (v) v.play().catch(() => {}); embed(pv); });
+  grid.addEventListener('mouseout', e => { const c = e.target.closest('.card'); if (!c || c.contains(e.relatedTarget)) return;
+    const pv = c.querySelector('.pv'), v = pv.querySelector('video'); if (v) v.pause();
+    const f = pv.dataset.embed && pv.querySelector('iframe'); if (f) f.remove(); });
+}
+const pvRO = new ResizeObserver(() => grid.querySelectorAll('.pv').forEach(setScale)); pvRO.observe(grid);
+tabs.addEventListener('click', e => { const b = e.target.closest('button'); if (!b) return; cat = b.dataset.k;
+  try { localStorage.setItem('bm-cat', cat); } catch (err) {} renderTabs(); renderGrid(); });
+renderTabs(); renderGrid();
+
+/* ---------- project popup ---------- */
+const pop = document.getElementById('pop'), popM = document.getElementById('popM');
+const paperHTML = (t, tools) => `<span class="paper"><span class="tl">Case study</span><b>${esc(t)}</b><span>${esc(tools)}</span>${[92,100,84,96,70,0,100,88,94,60,0,98,90,100,76,86,0,94,100,82,97,66].map(w => w ? `<i style="width:${w}%"></i>` : '<i class="h"></i>').join('')}</span>`;
+const openPop = card => {
+  const w = work.find(x => x[5] === card.dataset.url); if (!w) return;
+  const [c, t, title, desc, tools, url, ft] = w; let m, html = '', cls = 'r16', note = '';
+  if ((m = url.match(/Portfolio\/(\w+)\.html/))) {
+    html = demoMedia[m[1]] ? `<video controls autoplay muted loop playsinline src="media/${demoMedia[m[1]]}.mp4"></video>` : `<img src="media/${demoImg[m[1]]}.jpg" alt="${esc(title)}">`;
+    note = '';
+  } else if ((m = url.match(/document\/d\/([\w-]+)/))) {
+    cls = 'doc'; const id = m[1];
+    html = canEmbed ? `<iframe src="${id.length > 40 ? `https://docs.google.com/document/d/${id}/preview` : `https://drive.google.com/file/d/${id}/preview`}" title="${esc(title)}"></iframe>` : paperHTML(title, tools);
+    if (!canEmbed) note = 'The full document shows here on the live site. In this preview, open it in a new tab.';
+  } else if ((m = url.match(/loom\.com\/share\/(\w+)/))) {
+    html = canEmbed ? `<iframe src="https://www.loom.com/embed/${m[1]}?autoplay=1&hideEmbedTopBar=true" allow="autoplay; fullscreen" allowfullscreen title="${esc(title)}"></iframe>` : '<span class="poster"><span>Video walkthrough on Loom</span></span>';
+    if (!canEmbed) note = 'The video plays here on the live site. In this preview, open it in a new tab.';
+  } else if ((m = url.match(/drive\.google\.com\/file\/d\/([\w-]+)/))) {
+    html = canEmbed ? `<iframe src="https://drive.google.com/file/d/${m[1]}/preview" allow="autoplay; fullscreen" allowfullscreen title="${esc(title)}"></iframe>` : '<span class="poster"><span>Video walkthrough on Google Drive</span></span>';
+    if (!canEmbed) note = 'The video plays here on the live site. In this preview, open it in a new tab.';
+  }
+  document.getElementById('popK').textContent = (ft ? 'Featured · ' : '') + types[t][0] + ' · ' + cats[c];
+  document.getElementById('popT').textContent = title;
+  document.getElementById('popD').textContent = desc;
+  document.getElementById('popC').innerHTML = tools.split(', ').map(x => `<span class="chip">${esc(x)}</span>`).join('');
+  document.getElementById('popN').textContent = note;
+  const o = document.getElementById('popO'); o.href = url; o.textContent = types[t][1] + ' in new tab'; o.parentElement.hidden = t === 'demo';
+  popM.className = 'pop-m ' + cls; popM.innerHTML = html;
+  try { pop.showModal(); } catch (err) { pop.setAttribute('open', ''); } document.documentElement.style.overflow = 'hidden';
+};
+grid.addEventListener('click', e => { const c = e.target.closest('.card'); if (c) { e.preventDefault(); openPop(c); } });
+grid.addEventListener('keydown', e => { const c = e.target.closest('.card'); if (c && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); openPop(c); } });
+const closePop = () => { if (!pop.open) return; try { pop.close(); } catch (err) { pop.removeAttribute('open'); pop.dispatchEvent(new Event('close')); } };
+document.getElementById('popX').addEventListener('click', closePop);
+pop.addEventListener('click', e => { if (e.target === pop) closePop(); });
+pop.addEventListener('close', () => { popM.innerHTML = ''; document.documentElement.style.overflow = ''; });
+
+/* ---------- CV + back to top ---------- */
+const cvURL = framed ? 'https://devmbm2.github.io/Portfolio/cv.pdf' : 'cv.pdf';
+document.querySelectorAll('#cvBtn,.cvlink').forEach(a => { a.href = cvURL; if (framed) { a.removeAttribute('download'); a.target = '_blank'; a.rel = 'noopener'; } });
+const up = document.getElementById('up');
+up.addEventListener('click', () => scrollTo({top: 0, behavior: reduce ? 'auto' : 'smooth'}));
+addEventListener('scroll', () => up.classList.toggle('on', scrollY > innerHeight * .8), {passive: true});
+
+/* ---------- loop ---------- */
+size(); addEventListener('resize', size);
+const loop = now => { drawNet(now); if (!reduce) { drawTunnel(); drawRing(); } requestAnimationFrame(loop); };
+requestAnimationFrame(loop);
+}
+</script>
+</body>
 </html>
